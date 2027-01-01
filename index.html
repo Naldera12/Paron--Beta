@@ -16,10 +16,7 @@
 .beta{position:absolute;top:1.2%;left:3%;background:#65458Cdd;color:#B9F23B;font-size:11px;font-weight:800;letter-spacing:.12em;padding:5px 9px;border-radius:999px;border:1.5px solid #B9F23B}
 .patch{position:absolute;inset:-1.5% 0;width:100%;height:103%;object-fit:cover;pointer-events:none;will-change:transform}
 .patch.unicorn{transform-origin:58% 48%;-webkit-mask-image:radial-gradient(ellipse 30% 17% at 58% 48%,#000 52%,transparent 76%);mask-image:radial-gradient(ellipse 30% 17% at 58% 48%,#000 52%,transparent 76%);animation:unicornBreath 4.6s ease-in-out infinite}
-.patch.kidL{transform-origin:7% 44%;-webkit-mask-image:radial-gradient(ellipse 8% 4.5% at 7% 44%,#000 50%,transparent 78%);mask-image:radial-gradient(ellipse 8% 4.5% at 7% 44%,#000 50%,transparent 78%);animation:kidBreath 3.8s ease-in-out infinite}
-.patch.kidR{transform-origin:89% 53%;-webkit-mask-image:radial-gradient(ellipse 8% 4.5% at 89% 53%,#000 50%,transparent 78%);mask-image:radial-gradient(ellipse 8% 4.5% at 89% 53%,#000 50%,transparent 78%);animation:kidBreath 4.2s ease-in-out .7s infinite}
 @keyframes unicornBreath{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-.18%) scale(1.008)}}
-@keyframes kidBreath{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-.12%) scale(1.01)}}
 .flare{position:absolute;opacity:0;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.95) 50%,transparent 68%);background-size:260% 260%;background-position:120% 50%;filter:blur(.6px)}
 .flare.sword{left:4.5%;top:5.5%;width:23%;height:13%;clip-path:polygon(2% 0,20% 2%,100% 86%,80% 100%,8% 28%)}
 .flare.horn{left:79%;top:17%;width:13.5%;height:9.5%;clip-path:polygon(100% 0,88% 16%,4% 100%,0 84%,72% 8%)}
@@ -29,7 +26,7 @@
 #mode.show{display:flex}#mode h1{color:#B9F23B;font-size:42px;margin-bottom:12px}#mode button{margin-top:22px;padding:14px 28px;border:3px solid #B9F23B;border-radius:999px;background:#FFC94A;color:#65458C;font-weight:900;font-size:18px}
 @media(prefers-reduced-motion:reduce){.art,.patch,.play,.flare,.dots span{animation:none!important}}
 </style></head><body>
-<div class="stage"><div class="frame" id="home"><img class="art" id="homeArt" alt="Paronô"><img class="patch unicorn" data-patch alt=""><img class="patch kidL" data-patch alt=""><img class="patch kidR" data-patch alt=""><div class="beta">VERSÃO BETA</div><div class="flare sword"></div><div class="flare horn"></div><button class="play" id="play" aria-label="Clique para jogar"></button></div>
+<div class="stage"><div class="frame" id="home"><img class="art" id="homeArt" alt="Paronô"><img class="patch unicorn" data-patch alt=""><div class="beta">VERSÃO BETA</div><div class="flare sword"></div><div class="flare horn"></div><button class="play" id="play" aria-label="Clique para jogar"></button></div>
 <div class="frame" id="loading" style="position:absolute"><img class="art" id="loadArt" alt="Carregando Paronô"><div class="dots">Carregando<span>.</span><span>.</span><span>.</span></div><button id="retry">Tentar novamente</button></div></div>
 <section id="mode"><div><h1>ESCOLHA O MODO</h1><p>Como você quer jogar?</p><button onclick="document.getElementById('mode').classList.remove('show')">VOLTAR</button></div></section>
 <script>
