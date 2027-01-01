@@ -1,1 +1,1 @@
-# Paron--Beta
+# Paronô--Beta
