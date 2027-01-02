@@ -1,8 +1,8 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Paronô — Beta</title><style>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><link href="https://fonts.googleapis.com/css2?family=Chewy&display=swap" rel="stylesheet"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Paronô — Beta</title><style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;background:#1a0f2e;overflow:hidden;font-family:system-ui,sans-serif}
 .stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#87ceeb}
-.frame{position:relative;height:100dvh;aspect-ratio:9/16;max-width:100vw;overflow:hidden;background:#87ceeb}
-@media(max-aspect-ratio:9/16){.frame{width:100vw;height:100dvh}}
+.frame{position:relative;width:min(100vw,56.25dvh);aspect-ratio:9/16;max-height:100dvh;overflow:hidden;background:#87ceeb}
+
 .art{position:absolute;inset:-1.5% 0;width:100%;height:103%;object-fit:cover;animation:breathe 5s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-.7%)}}
 #loading{z-index:3}#home{z-index:2;opacity:0;transition:opacity .5s}#home.show{opacity:1}#loading.hide{opacity:0;pointer-events:none;transition:opacity .5s}
@@ -32,12 +32,12 @@
 .screen img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hot{position:absolute;background:transparent;border:0;cursor:pointer;border-radius:18px;-webkit-tap-highlight-color:transparent}
 .hot:active{transform:scale(.97)}
-.avatarBox{position:absolute;left:4.2%;top:2.1%;width:9.5%;aspect-ratio:1;border-radius:18%;overflow:hidden;border:2px solid #111;background:#ff4b4b}
+.avatarBox{position:absolute;left:4.1%;top:2%;width:9.4%;aspect-ratio:1;border-radius:18%;overflow:hidden;border:2px solid #111;background:#ff4b4b}
 .avatarBox img,.previewAvatar img{width:100%;height:100%;object-fit:cover;object-position:center top}
-.nickTop{position:absolute;left:15%;top:3.4%;max-width:38%;color:#fff;font-weight:900;font-size:clamp(16px,4.6vw,26px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 6px #0007;background:#3d2766;padding:2px 8px;border-radius:8px}
-.previewAvatar{position:absolute;left:38.2%;top:20.1%;width:23.6%;aspect-ratio:1;border-radius:9%;overflow:hidden;border:3px solid #fff;background:#ff4b4b}
-.previewNick{position:absolute;left:20%;right:20%;top:35.2%;text-align:center;color:#fff;font-weight:900;font-size:clamp(18px,5vw,30px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 6px #0008}
-.nickInput{position:absolute;left:21%;top:40.7%;width:58%;height:5.2%;border:0;background:transparent;text-align:center;color:#4b2a75;font-weight:800;font-size:clamp(15px,4.2vw,23px);outline:none}
+.nickTop{position:absolute;left:14.8%;top:3.2%;width:36%;max-width:36%;color:#fff;font-family:Chewy,'Comic Sans MS',cursive;font-size:clamp(18px,5vw,28px);letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#3a2563;padding:1px 8px;border-radius:8px}
+.previewAvatar{position:absolute;left:38%;top:20%;width:25.2%;aspect-ratio:1;border-radius:9%;overflow:hidden;border:3px solid #fff;background:#ff4b4b}
+.previewNick{position:absolute;left:30%;right:30%;top:35.1%;text-align:center;color:#fff;font-family:Chewy,'Comic Sans MS',cursive;font-size:clamp(20px,5.6vw,32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#5b3a8a;border-radius:10px;padding:1px 6px}
+.nickWrap{position:absolute;left:20.6%;top:40.5%;width:58.8%;height:5.6%;background:#FFF9ED;border:3px solid #B9F23B;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;color:#4b2a75;font-family:Chewy,'Comic Sans MS',cursive;font-size:clamp(16px,4.6vw,25px);padding:0 14px;box-sizing:border-box}.nickInput{border:0;background:transparent;color:#4b2a75;font:inherit;width:52%;outline:none;padding:0}
 .selRing{position:absolute;border:4px solid #B9F23B;border-radius:16px;pointer-events:none;display:none;box-shadow:0 0 14px #B9F23Baa}
 .toast{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);background:#2d174d;color:#FFF9ED;border:2px solid #B9F23B;padding:10px 16px;border-radius:999px;font-weight:800;display:none;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.art,.patch,.play,.flare,.dots span{animation:none!important}}
@@ -54,13 +54,13 @@
 <div class="toast" id="menuToast">Beta: visitante, sem cadastro</div></div></section>
 <section class="screen" id="profileScreen"><div class="frame"><img class="bg" id="profBg" alt="Seu perfil">
 <div class="previewAvatar" id="previewAvatar"><img id="previewDog" alt="Avatar cachorro"></div><div class="previewNick" id="previewNick">Jogador 1</div>
-<input class="nickInput" id="nickInput" maxlength="18" aria-label="Trocar nick">
-<div class="selRing" id="bgRing"></div>
+<label class="nickWrap">Trocar nick: <input class="nickInput" id="nickInput" maxlength="18" aria-label="Trocar nick"></label>
+<div class="selRing" id="avatarRing" style="display:block;left:15.7%;top:54.8%;width:16.6%;height:9.4%"></div><div class="selRing" id="bgRing"></div>
 <button class="hot" id="profileX" style="left:3%;top:2.5%;width:13%;height:6%" aria-label="Fechar sem salvar"></button>
-<button class="hot bgChoice" data-bg="#ff4b4b" style="left:15.5%;top:72.3%;width:17%;height:9.5%" aria-label="Background vermelho"></button>
-<button class="hot bgChoice" data-bg="#43e8f5" style="left:32.8%;top:72.3%;width:17%;height:9.5%" aria-label="Background ciano"></button>
-<button class="hot bgChoice" data-bg="#ffb84d" style="left:50.1%;top:72.3%;width:17%;height:9.5%" aria-label="Background laranja"></button>
-<button class="hot bgChoice" data-bg="#fff200" style="left:67.4%;top:72.3%;width:17%;height:9.5%" aria-label="Background amarelo"></button>
+<button class="hot bgChoice" data-bg="#ff4b4b" style="left:15.7%;top:72.2%;width:16.6%;height:9.4%" aria-label="Background vermelho"></button>
+<button class="hot bgChoice" data-bg="#43e8f5" style="left:32.7%;top:72.2%;width:16.6%;height:9.4%" aria-label="Background ciano"></button>
+<button class="hot bgChoice" data-bg="#ffb84d" style="left:49.7%;top:72.2%;width:16.6%;height:9.4%" aria-label="Background laranja"></button>
+<button class="hot bgChoice" data-bg="#fff200" style="left:66.7%;top:72.2%;width:16.6%;height:9.4%" aria-label="Background amarelo"></button>
 <button class="hot" id="saveProfile" style="left:35%;top:85%;width:30%;height:5%" aria-label="Salvar tudo"></button>
 </div></section>
 <section class="screen" id="soloScreen"><div class="frame"><img class="bg" id="soloBg" alt="Escolha a dificuldade">
@@ -85,8 +85,8 @@ let saved={nick:localStorage.getItem('paronoNick')||'Jogador 1',bg:localStorage.
 let draft={...saved},difficulty='facil';
 const $=id=>document.getElementById(id);
 function showScreen(id){document.querySelectorAll('.screen').forEach(e=>e.classList.remove('show'));if(id)$(id).classList.add('show')}
-function renderProfile(){menuNick.textContent=saved.nick;menuAvatarBox.style.background=saved.bg;previewNick.textContent=draft.nick;previewAvatar.style.background=draft.bg;nickInput.value=draft.nick;const map={'#ff4b4b':'15.5%','#43e8f5':'32.8%','#ffb84d':'50.1%','#fff200':'67.4%'};bgRing.style.display='block';bgRing.style.left=map[draft.bg];bgRing.style.top='72.3%';bgRing.style.width='17%';bgRing.style.height='9.5%'}
-function renderDiff(){const tops={facil:'32.2%',medio:'44.7%',dificil:'57.2%'};diffRing.style.display='block';diffRing.style.left='19.5%';diffRing.style.top=tops[difficulty];diffRing.style.width='61%';diffRing.style.height='10.8%'}
+function renderProfile(){menuNick.textContent=saved.nick;menuAvatarBox.style.background=saved.bg;previewNick.textContent=draft.nick;previewAvatar.style.background=draft.bg;nickInput.value=draft.nick;const map={'#ff4b4b':'15.7%','#43e8f5':'32.7%','#ffb84d':'49.7%','#fff200':'66.7%'};bgRing.style.display='block';bgRing.style.left=map[draft.bg];bgRing.style.top='72.2%';bgRing.style.width='16.6%';bgRing.style.height='9.4%'}
+function renderDiff(){const tops={facil:'32.1%',medio:'44.8%',dificil:'57.5%'};diffRing.style.display='block';diffRing.style.left='19.7%';diffRing.style.top=tops[difficulty];diffRing.style.width='60.6%';diffRing.style.height='10.9%';diffRing.style.borderColor='#fff';diffRing.style.borderWidth='5px';diffRing.style.borderRadius='30px';diffRing.style.boxShadow='0 0 0 2px #ffffff55,0 0 16px #ffffff88'}
 renderProfile();renderDiff();
 play.onclick=()=>showScreen('menuScreen');
 profileHot.onclick=()=>{draft={...saved};renderProfile();showScreen('profileScreen')};
